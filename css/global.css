@@ -553,6 +553,13 @@ a {
     #1D4F91;
 }
 
+.projects-hero {
+  background:
+    linear-gradient(rgba(10, 35, 66, 0.68), rgba(10, 35, 66, 0.68)),
+    url("../assests/images/projects-hero.png") center / cover no-repeat,
+    #1D4F91;
+}
+
 .page-hero-inner {
   max-width: 1100px;
   margin: 0 auto;
@@ -578,6 +585,155 @@ a {
   background: white;
   position: relative;
   z-index: 5;
+}
+
+/* =========================
+   Project Year Archive
+========================= */
+
+.project-years-section {
+  background: white;
+  position: relative;
+  z-index: 5;
+}
+
+.project-years-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.4fr);
+  gap: 2rem;
+  align-items: start;
+  max-width: 1100px;
+}
+
+.project-years-section h2 {
+  color: #1D4F91;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  line-height: 1.08;
+  margin-bottom: 1.4rem;
+}
+
+.project-year-options {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.year-option {
+  width: 100%;
+  display: block;
+  text-align: left;
+  background: #f4f8fb;
+  border: 1px solid #dce6f0;
+  border-radius: 8px;
+  padding: 1.35rem 1.5rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.year-option:hover {
+  transform: translateY(-3px);
+  border-color: #b9cde0;
+}
+
+.year-option:focus-visible {
+  outline: 3px solid #B9D9EB;
+  outline-offset: 3px;
+}
+
+.year-option.is-active {
+  background: white;
+  border-color: #1D4F91;
+  box-shadow: 0 18px 35px rgba(29, 79, 145, 0.12);
+}
+
+.year-option h3 {
+  color: #1D4F91;
+  font-family: inherit;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.year-eyebrow {
+  display: block;
+  color: #5b7894;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.project-year-details {
+  min-height: 560px;
+}
+
+.year-detail {
+  display: none;
+  background: #f4f8fb;
+  border: 1px solid #dce6f0;
+  border-radius: 8px;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.year-detail.is-active {
+  display: block;
+  animation: panelFade 0.35s ease;
+}
+
+.year-image-frame {
+  aspect-ratio: 16 / 10;
+  padding: 0.75rem;
+  border: 1px solid #d2dfec;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 18px 35px rgba(10, 35, 66, 0.08);
+}
+
+.year-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: #f4f8fb;
+  background:
+    linear-gradient(rgba(10, 35, 66, 0.1), rgba(10, 35, 66, 0.1)),
+    var(--year-image, url("../assests/images/apply-hero.png")) center / cover no-repeat;
+}
+
+.year-image-2026 {
+  background-position: 48% center;
+}
+
+.year-image-2025 {
+  background-position: 36% center;
+}
+
+.year-image-2024 {
+  background-position: 58% center;
+}
+
+.year-image-2023 {
+  background-position: 70% center;
+}
+
+.year-detail-copy {
+  padding: 1.6rem 0.3rem 0.2rem;
+}
+
+.year-detail-copy h3 {
+  color: #1D4F91;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  line-height: 1.12;
+  margin-bottom: 0.8rem;
+}
+
+.year-detail-copy p:not(.section-label) {
+  color: #45546a;
+  font-size: 1.05rem;
+  max-width: 620px;
+}
+
+.year-detail-button {
+  margin-top: 1.5rem;
 }
 
 /* =========================
@@ -1667,11 +1823,24 @@ body.reveal-on .reveal.visible {
     gap: 1.4rem;
   }
 
+  .project-years-layout {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
   .apply-copy-panel {
     position: static;
   }
 
+  .project-year-options {
+    position: static;
+  }
+
   .application-details {
+    min-height: 0;
+  }
+
+  .project-year-details {
     min-height: 0;
   }
 }
@@ -1826,4 +1995,5 @@ body.reveal-on .reveal.visible {
   .section-container {
     padding: 4rem 1.25rem;
   }
+
 }
